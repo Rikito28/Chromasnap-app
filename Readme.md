@@ -84,7 +84,7 @@ Karena ChromaSnap dirilis secara independen tanpa sertifikat *code signing* berb
 
 * **Laporkan Bug / Saran Fitur:** Buat tiket baru di tab **[Issues](https://github.com/Rikito28/Chromasnap-app/issues)**.
 * **Pertanyaan & Aktivasi ChromaSnap Pro:**
-  * TikTok: [@username_tiktok](https://www.tiktok.com/@rikito106)
+  * TikTok: [@Hamustra](https://www.tiktok.com/@rikito106)
   * Email: `email_resmi@domain.com`
 
 ---
