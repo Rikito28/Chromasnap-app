@@ -6,7 +6,6 @@
 
 [![Download Latest](https://img.shields.io/github/v/release/Rikito28/Chromasnap-app?label=Download%20Windows&style=for-the-badge&color=2563EB)](https://github.com/Rikito28/Chromasnap-app/releases/latest)
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20(64--bit)-0078D6?style=for-the-badge&logo=windows)](https://github.com/Rikito28/Chromasnap-app/releases/latest)
-[![Total Downloads](https://img.shields.io/github/downloads/Rikito28/Chromasnap-app/total?style=for-the-badge&color=10B981)](https://github.com/Rikito28/Chromasnap-app/releases)
 [![License](https://img.shields.io/badge/License-Proprietary-6B7280?style=for-the-badge)](LICENSE)
 
 <br />
