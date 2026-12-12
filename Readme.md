@@ -34,7 +34,7 @@ Seluruh proses ekstraksi warna, pratinjau, hingga ekspor berjalan **100% offline
 * **Penyesuaian Presisi:** Atur Intensitas LUT, Exposure, Contrast, Saturation, Temperature, dan Tint lengkap dengan **Undo/Redo** (`Ctrl+Z` / `Ctrl+Y`) serta *double-click* untuk reset per slider.
 * **Ekspor Tajam Hingga 4K:** Mendukung ekspor foto (JPEG/PNG) dan video (H.264/HEVC) hingga resolusi **4K** mengikuti resolusi asli media (*Native Resolution Cap*).
 
-### Paket Pro *(Tersedia Mulai Versi v1.1+)*
+### Paket Pro *(Tersedia Mulai Versi v1.0+)*
 * **Trim & Speed Control:** Potong durasi video dan atur kecepatan (0.25x – 4x) dengan sinkronisasi audio otomatis.
 * **Library LUT Kustom & Ekspor `.cube`:** Simpan profil warna tanpa batas dan ekspor ke format `.cube` standar untuk dipakai di Premiere Pro, DaVinci Resolve, atau CapCut.
 * **Batch Grading & Export:** Terapkan satu profil warna ke puluhan foto dan video sekaligus dalam satu antrean.
@@ -84,8 +84,7 @@ Karena ChromaSnap dirilis secara independen tanpa sertifikat *code signing* berb
 
 * **Laporkan Bug / Saran Fitur:** Buat tiket baru di tab **[Issues](https://github.com/Rikito28/Chromasnap-app/issues)**.
 * **Pertanyaan & Aktivasi ChromaSnap Pro:**
-  * TikTok: [@username_tiktok](https://www.tiktok.com/@username_tiktok)
-  * Facebook: [Nama Halaman/Akun](https://www.facebook.com/username_facebook)
+  * TikTok: [@username_tiktok](https://www.tiktok.com/@rikito106)
   * Email: `email_resmi@domain.com`
 
 ---
