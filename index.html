@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="id" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChromaSnap — Tiru Warna Video Viral dalam Hitungan Detik (Windows Offline)</title>
+  <meta name="description" content="Partner Color Grading & Quick-Finishing Offline untuk Windows. Ekstrak 3D LUT (.cube) dari referensi TikTok/YouTube/IG, Cinematic Film Look, dan ekspor 4K 100% lokal tanpa biaya bulanan cloud." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            surface: '#0B0F17',
+            card: '#111827',
+            border: '#1F2937',
+            accent: '#3B82F6',
+            emerald: '#10B981',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0B0F17;
+      color: #F3F4F6;
+    }
+    .grid-bg {
+      background-image: radial-gradient(rgba(59, 130, 246, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .glass {
+      background: rgba(17, 24, 39, 0.78);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-blue-500 selection:text-white">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-2 opacity-0">
+    <div class="bg-emerald-500 text-slate-950 font-semibold px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2 text-sm">
+      <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+      <span id="toast-msg">Berhasil disalin!</span>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 glass border-b border-white/5">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 via-indigo-500 to-emerald-400 flex items-center justify-center font-extrabold text-white text-sm shadow-lg shadow-blue-500/20">
+          CS
+        </div>
+        <span class="font-bold text-lg tracking-tight text-white">ChromaSnap</span>
+        <span id="nav-version" class="text-xs font-mono px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-400 border border-blue-500/20">v1.0.1</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm text-gray-300">
+        <a href="#fitur" class="hover:text-white transition">Fitur Utama</a>
+        <a href="#cara-instal" class="hover:text-white transition">Cara Instal</a>
+        <a href="#harga" class="hover:text-white transition">Paket & Harga</a>
+        <a href="https://github.com/Rikito28/Chromasnap-app/releases" target="_blank" rel="noopener" class="hover:text-white transition">GitHub Releases</a>
+      </nav>
+      <a href="#download-box" class="bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold px-4 py-2 rounded-lg transition shadow-lg shadow-blue-600/20">
+        Unduh Gratis
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden grid-bg pt-12 pb-16 sm:pt-16 sm:pb-24 border-b border-white/5">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        
+        <!-- Left Copy & Download CTA -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            100% Offline di GPU PC • Tanpa Watermark • Ekspor hingga 4K
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.15]">
+            Curi Warna Video Viral dalam <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-400">Hitungan Detik.</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-gray-300 leading-relaxed max-w-2xl">
+            Tempel tautan referensi dari <strong>TikTok, YouTube, atau Instagram</strong>, ambil 1 sampel warna bersih, dan terapkan langsung ke video mentahmu—atau ekspor sebagai <strong>3D LUT (.cube)</strong> untuk CapCut, Premiere Pro, dan DaVinci Resolve.
+          </p>
+
+          <!-- Download Box (Adaptive Mobile vs Desktop) -->
+          <div id="download-box" class="p-5 rounded-2xl bg-card/90 border border-white/10 shadow-2xl space-y-4">
+            
+            <!-- Mobile Notice (Shown automatically on Android/iOS) -->
+            <div id="mobile-alert" class="hidden p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 space-y-3">
+              <div class="flex items-start gap-3">
+                <span class="text-xl">📱</span>
+                <div>
+                  <p class="text-sm font-bold text-amber-300">Kamu membuka halaman ini dari HP</p>
+                  <p class="text-xs text-gray-300 mt-0.5 leading-relaxed">
+                    ChromaSnap adalah aplikasi desktop untuk <strong>Windows 10/11 (64-bit)</strong>. Simpan atau kirim tautan ini ke WhatsApp kamu agar mudah diunduh saat membuka laptop/PC.
+                  </p>
+                </div>
+              </div>
+              <div class="grid sm:grid-cols-2 gap-2.5 pt-1">
+                <button onclick="sendToWhatsApp()" class="w-full py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm flex items-center justify-center gap-2 transition">
+                  <span>Kirim Link ke WhatsApp</span>
+                </button>
+                <button onclick="copyPageLink()" class="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-sm flex items-center justify-center gap-2 transition">
+                  <span>Salin Link Halaman</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Primary Windows Download Button -->
+            <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+              <a id="btn-download-exe" href="https://github.com/Rikito28/Chromasnap-app/releases/latest" class="flex-1 py-3.5 px-6 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-base flex items-center justify-center gap-3 shadow-lg shadow-blue-600/30 transition group">
+                <svg class="w-5 h-5 shrink-0 group-hover:translate-y-0.5 transition-transform" fill="currentColor" viewBox="0 0 24 24"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>
+                <span id="btn-download-label">Download untuk Windows (64-bit)</span>
+              </a>
+              <button onclick="copyTrialCode()" class="py-3.5 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-200 text-sm font-semibold flex items-center justify-center gap-2 transition" title="Salin kode uji coba Pro 3 hari gratis">
+                <span class="text-xs text-gray-400">Trial 3 Hari:</span>
+                <code class="font-mono text-emerald-400 font-bold">CSNP-TRIAL-3D</code>
+                <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-gray-400 pt-1">
+              <span id="release-meta">Windows 10 / 11 (x64) • Mendukung akselerasi GPU NVENC / AMD / Intel</span>
+              <a href="https://github.com/Rikito28/Chromasnap-app/releases" target="_blank" rel="noopener" class="text-blue-400 hover:underline">
+                Lihat catatan rilis & SHA-256 →
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive Before/After Slider Demo -->
+        <div class="lg:col-span-5">
+          <div class="p-3 rounded-2xl bg-card border border-white/10 shadow-2xl">
+            <div class="flex items-center justify-between px-2 pb-2.5 text-xs text-gray-400">
+              <span class="font-semibold text-gray-200">Geser untuk melihat hasil grading</span>
+              <span class="font-mono text-emerald-400">3D LUT + Skin Protection</span>
+            </div>
+            
+            <div id="compare-container" class="relative w-full aspect-[4/5] rounded-xl overflow-hidden select-none cursor-ew-resize bg-slate-900">
+              <canvas id="compare-canvas" class="w-full h-full block"></canvas>
+              
+              <!-- Labels -->
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-black/65 text-white text-[11px] font-mono uppercase tracking-wider pointer-events-none">
+                Before (Raw)
+              </span>
+              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-blue-600/90 text-white text-[11px] font-mono uppercase tracking-wider pointer-events-none">
+                After (ChromaSnap)
+              </span>
+
+              <!-- Divider Handle -->
+              <div id="compare-handle" class="absolute top-0 bottom-0 w-0.5 bg-white shadow-[0_0_12px_rgba(0,0,0,0.8)] pointer-events-none" style="left: 52%;">
+                <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-white text-slate-900 shadow-xl flex items-center justify-center font-bold text-xs">
+                  ◀▶
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-Step Windows SmartScreen Guide -->
+  <section id="cara-instal" class="py-12 border-b border-white/5 bg-slate-950/50">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <h2 class="text-xl sm:text-2xl font-bold text-white">Panduan Instalasi Cepat (15 Detik)</h2>
+        <p class="text-sm text-gray-400 mt-1">
+          Karena ChromaSnap dirilis secara independen tanpa sertifikat berbayar mahal, Windows SmartScreen akan menampilkan konfirmasi keamanan standar saat pertama kali dijalankan.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-4">
+        <div class="p-5 rounded-2xl bg-card border border-white/10">
+          <div class="w-8 h-8 rounded-lg bg-blue-500/15 text-blue-400 font-mono font-bold flex items-center justify-center text-sm mb-3">1</div>
+          <h3 class="font-bold text-white text-sm">Jalankan File Setup</h3>
+          <p class="text-xs text-gray-400 mt-1.5 leading-relaxed">
+            Buka file <code class="text-gray-200 font-mono">ChromaSnap_1.0.1_x64-setup.exe</code> yang baru selesai diunduh di folder Downloads.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-card border border-white/10">
+          <div class="w-8 h-8 rounded-lg bg-blue-500/15 text-blue-400 font-mono font-bold flex items-center justify-center text-sm mb-3">2</div>
+          <h3 class="font-bold text-white text-sm">Klik "More info"</h3>
+          <p class="text-xs text-gray-400 mt-1.5 leading-relaxed">
+            Pada jendela biru <em>Windows protected your PC</em>, klik tulisan garis bawah <strong class="text-white">More info</strong> (atau <em>Informasi selengkapnya</em>).
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-card border border-white/10">
+          <div class="w-8 h-8 rounded-lg bg-emerald-500/15 text-emerald-400 font-mono font-bold flex items-center justify-center text-sm mb-3">3</div>
+          <h3 class="font-bold text-white text-sm">Klik "Run anyway"</h3>
+          <p class="text-xs text-gray-400 mt-1.5 leading-relaxed">
+            Tekan tombol <strong class="text-emerald-400">Run anyway</strong>. Aplikasi siap digunakan 100% offline dengan FFmpeg terintegrasi.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Features -->
+  <section id="fitur" class="py-16 border-b border-white/5">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mb-10">
+        <span class="text-xs font-mono uppercase tracking-wider text-blue-400 font-semibold">Kenapa Kreator Pakai ChromaSnap</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Partner Color Grading & Quick-Finishing Offline</h2>
+        <p class="text-sm sm:text-base text-gray-400 mt-2">
+          Tidak perlu mengganti editor favoritmu. Gunakan ChromaSnap untuk menyamakan warna dalam hitungan detik, lalu ekspor video jadi atau lempar file LUT-nya ke NLE.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="p-6 rounded-2xl bg-card border border-white/10 space-y-2.5">
+          <div class="text-2xl">🎯</div>
+          <h3 class="font-bold text-white">Single-Sample Reference Extraction</h3>
+          <p class="text-sm text-gray-400 leading-relaxed">
+            Pilih 1 kotak area bersih dari screenshot atau video TikTok/YouTube/IG untuk membakar 3D LUT <code class="text-gray-200 font-mono">.cube</code> statis tanpa kedip (*flicker*).
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-card border border-white/10 space-y-2.5">
+          <div class="text-2xl">🧑🏽</div>
+          <h3 class="font-bold text-white">CIELAB Skin Tone Protection</h3>
+          <p class="text-sm text-gray-400 leading-relaxed">
+            Menjaga warna kulit wajah tetap natural meski kamu meniru referensi *teal & orange* atau film kontras tinggi yang ekstrem.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-card border border-white/10 space-y-2.5">
+          <div class="text-2xl">🎭</div>
+          <h3 class="font-bold text-white">Lightweight Shader Masking</h3>
+          <p class="text-sm text-gray-400 leading-relaxed">
+            Batasi grading hanya pada rentang kecerahan (Luma), warna tertentu (HSL), atau gradasi Radial/Linear langsung di GPU 60fps tanpa model AI berat.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-card border border-white/10 space-y-2.5">
+          <div class="text-2xl">⚡</div>
+          <h3 class="font-bold text-white">Batch Grading & Trim/Speed</h3>
+          <p class="text-sm text-gray-400 leading-relaxed">
+            Terapkan satu profil warna ke puluhan klip sekaligus, lengkap dengan potong durasi (*trim*) dan atur kecepatan (0.25x–4x).
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-card border border-white/10 space-y-2.5">
+          <div class="text-2xl">🎬</div>
+          <h3 class="font-bold text-white">Ekspor `.cube` ke NLE Favorit</h3>
+          <p class="text-sm text-gray-400 leading-relaxed">
+            File <code class="text-gray-200 font-mono">.cube</code> (33×33×33) standar industri siap dipakai ulang di CapCut Desktop, Adobe Premiere Pro, dan DaVinci Resolve.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-card border border-white/10 space-y-2.5">
+          <div class="text-2xl">🔒</div>
+          <h3 class="font-bold text-white">100% Lokal & Privasi Terjaga</h3>
+          <p class="text-sm text-gray-400 leading-relaxed">
+            Video klien tidak pernah diunggah ke server mana pun. Render memanfaatkan penuh akselerasi GPU NVENC, AMD AMF, atau Intel QSV di PC-mu.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section id="harga" class="py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">Lisensi Offline • Tanpa Auto-Debit</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Mulai Gratis, Upgrade Saat Butuh</h2>
+        <p class="text-sm sm:text-base text-gray-400 mt-2">
+          Coba dulu performa GPU PC-mu dengan versi Free atau kode <strong>Trial 3 Hari</strong> sebelum memilih paket Pro.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+        
+        <!-- Free + Trial -->
+        <div class="p-6 rounded-2xl bg-card border border-white/10 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div>
+              <span class="text-xs font-mono text-gray-400 uppercase">Gratis Selamanya</span>
+              <h3 class="text-xl font-bold text-white mt-1">Free + Trial 3 Hari</h3>
+              <div class="text-3xl font-extrabold text-white mt-2">Rp0</div>
+            </div>
+            <ul class="space-y-2.5 text-sm text-gray-300">
+              <li>✅ Ekstraksi warna referensi & Skin Protection</li>
+              <li>✅ Split V/H & Hold-to-Compare real-time</li>
+              <li>✅ Ekspor 4K tanpa watermark</li>
+              <li>✅ Simpan hingga 3 Custom LUT</li>
+              <li class="text-emerald-400">🎁 Bonus kode <code class="font-mono">CSNP-TRIAL-3D</code> (buka semua fitur Pro 3 hari + 1× ekspor `.cube`)</li>
+            </ul>
+          </div>
+          <a href="#download-box" class="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-sm text-center transition">
+            Download Gratis
+          </a>
+        </div>
+
+        <!-- Project Pass 7 Hari -->
+        <div class="p-6 rounded-2xl bg-card border border-white/10 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div>
+              <span class="text-xs font-mono text-blue-400 uppercase">Kejar Deadline Proyek</span>
+              <h3 class="text-xl font-bold text-white mt-1">Project Pass 7 Hari</h3>
+              <div class="flex items-baseline gap-2 mt-2">
+                <span class="text-3xl font-extrabold text-white">Rp19.000</span>
+                <span class="text-xs text-gray-500 line-through">Rp25.000</span>
+              </div>
+            </div>
+            <ul class="space-y-2.5 text-sm text-gray-300">
+              <li>✅ Semua fitur Pro di dalam aplikasi selama 7 hari</li>
+              <li>✅ Batch Grading, Masking, Trim & Speed</li>
+              <li>✅ Custom LUT Library tanpa batas</li>
+              <li>✅ Kuota ekspor hingga <strong>3 file `.cube`</strong></li>
+            </ul>
+          </div>
+          <button onclick="openOrderModal('Project Pass 7 Hari', 'Rp19.000')" class="w-full py-2.5 px-4 rounded-xl bg-blue-600/20 hover:bg-blue-600/30 border border-blue-500/40 text-blue-300 font-semibold text-sm transition">
+            Pesan Pass 7 Hari
+          </button>
+        </div>
+
+        <!-- Pro Bulanan -->
+        <div class="p-6 rounded-2xl bg-gradient-to-b from-blue-950/60 to-card border-2 border-blue-500 flex flex-col justify-between space-y-6 relative shadow-2xl shadow-blue-500/10">
+          <span class="absolute -top-3 right-4 px-3 py-0.5 rounded-full bg-blue-500 text-white text-[11px] font-bold uppercase tracking-wider">
+            Paling Populer
+          </span>
+          <div class="space-y-4">
+            <div>
+              <span class="text-xs font-mono text-blue-400 uppercase">Kreator & Editor Rutin</span>
+              <h3 class="text-xl font-bold text-white mt-1">Pro Bulanan (30 Hari)</h3>
+              <div class="flex items-baseline gap-2 mt-2">
+                <span class="text-3xl font-extrabold text-white">Rp39.000</span>
+                <span class="text-xs text-gray-400 line-through">Rp59.000</span>
+              </div>
+            </div>
+            <ul class="space-y-2.5 text-sm text-gray-200">
+              <li>✅ Semua fitur Pro di dalam aplikasi</li>
+              <li>✅ <strong>Ekspor `.cube` tanpa batas</strong> (CapCut / Premiere / DaVinci)</li>
+              <li>✅ Batch Grading, Masking, Trim & Speed</li>
+              <li>✅ Bebas perpanjang kapan saja (akumulasi hari)</li>
+            </ul>
+          </div>
+          <button onclick="openOrderModal('Pro Bulanan (30 Hari)', 'Rp39.000')" class="w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm shadow-lg shadow-blue-600/30 transition">
+            Pesan Pro Bulanan
+          </button>
+        </div>
+
+        <!-- Pro Lifetime -->
+        <div class="p-6 rounded-2xl bg-card border border-emerald-500/30 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div>
+              <span class="text-xs font-mono text-emerald-400 uppercase">Sekali Bayar • Early Bird</span>
+              <h3 class="text-xl font-bold text-white mt-1">Pro Lifetime (v1.x)</h3>
+              <div class="flex items-baseline gap-2 mt-2">
+                <span class="text-3xl font-extrabold text-white">Rp499.000</span>
+                <span class="text-xs text-gray-500 line-through">Rp799.000</span>
+              </div>
+            </div>
+            <ul class="space-y-2.5 text-sm text-gray-300">
+              <li>✅ Aktif selamanya untuk seluruh rilis <strong>v1.x</strong> (termasuk Fase 2B & Fase 3)</li>
+              <li>✅ <strong>Ekspor `.cube` tanpa batas</strong></li>
+              <li>✅ Termasuk fitur mendatang: Log/HDR Normalization, Film Look & NLE LUT Bridge</li>
+            </ul>
+          </div>
+          <button onclick="openOrderModal('Pro Lifetime (v1.x)', 'Rp499.000')" class="w-full py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition">
+            Pesan Lifetime v1.x
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Order Helper Modal -->
+  <div id="order-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-2xl bg-card border border-white/15 p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-white">Aktivasi <span id="modal-plan-name" class="text-blue-400">Pro</span></h3>
+        <button onclick="closeOrderModal()" class="text-gray-400 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+      
+      <p class="text-xs text-gray-300 leading-relaxed">
+        Kode aktivasi terikat pada <strong>Device ID</strong> PC kamu agar bisa dipakai 100% offline. Buka aplikasi ChromaSnap → klik <strong>Upgrade Pro</strong> → salin Device ID kamu lalu tempel di bawah ini:
+      </p>
+
+      <div class="space-y-2">
+        <label class="block text-xs font-semibold text-gray-300">Device ID PC Kamu (Contoh: CS-8A2F-91C4)</label>
+        <input id="input-device-id" type="text" placeholder="CS-XXXX-XXXX" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-white/15 font-mono text-sm text-white uppercase focus:outline-none focus:border-blue-500" />
+      </div>
+
+      <div class="p-3 rounded-xl bg-surface border border-white/10 text-xs text-gray-400 space-y-1">
+        <div class="flex justify-between">
+          <span>Paket Dipilih:</span>
+          <strong id="modal-summary-plan" class="text-white">-</strong>
+        </div>
+        <div class="flex justify-between">
+          <span>Total Transfer (QRIS / Bank):</span>
+          <strong id="modal-summary-price" class="text-emerald-400">-</strong>
+        </div>
+      </div>
+
+      <button onclick="copyOrderFormat()" class="w-full py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm transition">
+        Salin Format Order (Kirim ke DM TikTok)
+      </button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="py-8 border-t border-white/5 text-center text-xs text-gray-500">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p>© 2026 ChromaSnap by Rikito28. 100% Local Processing for Windows.</p>
+      <div class="flex items-center gap-4">
+        <a href="https://github.com/Rikito28/Chromasnap-app" target="_blank" rel="noopener" class="hover:text-gray-300">GitHub</a>
+        <a href="https://github.com/Rikito28/Chromasnap-app/releases" target="_blank" rel="noopener" class="hover:text-gray-300">Releases</a>
+        <a href="https://github.com/Rikito28/Chromasnap-app/issues" target="_blank" rel="noopener" class="hover:text-gray-300">Laporkan Bug</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const GITHUB_REPO = 'Rikito28/Chromasnap-app';
+    let selectedPlan = '';
+    let selectedPrice = '';
+
+    // 1. Detect Mobile / In-App Browser (TikTok, IG, Android, iOS)
+    function detectDevice() {
+      const ua = navigator.userAgent || '';
+      const isMobile = /Android|iPhone|iPad|iPod|TikTok|BytedanceWebview|Instagram/i.test(ua);
+      if (isMobile) {
+        document.getElementById('mobile-alert').classList.remove('hidden');
+      }
+    }
+
+    // 2. Fetch Latest Windows Installer (.exe) directly from GitHub Releases API
+    async function loadLatestRelease() {
+      try {
+        const res = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/releases/latest`);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data.tag_name) {
+          document.getElementById('nav-version').textContent = data.tag_name;
+        }
+        if (Array.isArray(data.assets)) {
+          const exeAsset = data.assets.find(a => a.name.endsWith('.exe'));
+          if (exeAsset) {
+            const btn = document.getElementById('btn-download-exe');
+            const label = document.getElementById('btn-download-label');
+            const meta = document.getElementById('release-meta');
+            const sizeMB = (exeAsset.size / (1024 * 1024)).toFixed(1);
+            btn.href = exeAsset.browser_download_url;
+            label.textContent = `Download ChromaSnap ${data.tag_name} (${sizeMB} MB)`;
+            meta.textContent = `File: ${exeAsset.name} • Windows 10/11 (64-bit)`;
+          }
+        }
+      } catch (e) {
+        // Fallback otomatis tetap mengarah ke /releases/latest
+      }
+    }
+
+    // 3. Toast & Clipboard Helpers
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.classList.add('hidden'), 300);
+      }, 2800);
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg));
+      } else {
+        const el = document.createElement('textarea');
+        el.value = text;
+        document.body.appendChild(el);
+        el.select();
+        document.execCommand('copy');
+        document.body.removeChild(el);
+        showToast(successMsg);
+      }
+    }
+
+    function copyTrialCode() {
+      copyText('CSNP-TRIAL-3D', 'Kode Trial CSNP-TRIAL-3D disalin!');
+    }
+
+    function copyPageLink() {
+      copyText(window.location.href, 'Link halaman disalin! Buka di browser laptop.');
+    }
+
+    function sendToWhatsApp() {
+      const text = encodeURIComponent(`Link Download ChromaSnap (Windows PC):\n${window.location.href}\n\nKode Trial Pro 3 Hari: CSNP-TRIAL-3D`);
+      window.open(`https://wa.me/?text=${text}`, '_blank', 'noopener');
+    }
+
+    // 4. Order Modal Logic
+    function openOrderModal(plan, price) {
+      selectedPlan = plan;
+      selectedPrice = price;
+      document.getElementById('modal-plan-name').textContent = plan;
+      document.getElementById('modal-summary-plan').textContent = plan;
+      document.getElementById('modal-summary-price').textContent = price;
+      document.getElementById('order-modal').classList.remove('hidden');
+    }
+
+    function closeOrderModal() {
+      document.getElementById('order-modal').classList.add('hidden');
+    }
+
+    function copyOrderFormat() {
+      const devId = (document.getElementById('input-device-id').value || '').trim().toUpperCase();
+      const idText = devId || '(Belum diisi — salin dari menu Upgrade Pro di aplikasi)';
+      const orderText = `Halo, saya mau aktivasi ChromaSnap Pro:\n• Paket: ${selectedPlan} (${selectedPrice})\n• Device ID: ${idText}\n\nMohon info QRIS / rekening pembayarannya.`;
+      copyText(orderText, 'Format order disalin! Tinggal tempel ke DM TikTok.');
+      closeOrderModal();
+    }
+
+    // 5. Interactive Before/After Canvas Demo (Zero External Image Dependency)
+    function initCompareSlider() {
+      const container = document.getElementById('compare-container');
+      const canvas = document.getElementById('compare-canvas');
+      const handle = document.getElementById('compare-handle');
+      const ctx = canvas.getContext('2d');
+      let splitPct = 0.52;
+      let dragging = false;
+
+      function drawScene(isGraded) {
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.save();
+
+        // Sky / Background gradient (Flat Log vs Cinematic Teal-Amber)
+        const sky = ctx.createLinearGradient(0, 0, 0, h * 0.72);
+        if (!isGraded) {
+          sky.addColorStop(0, '#6b7685');
+          sky.addColorStop(0.55, '#8f969e');
+          sky.addColorStop(1, '#a9a69f');
+        } else {
+          sky.addColorStop(0, '#0c2d48');
+          sky.addColorStop(0.52, '#1e607a');
+          sky.addColorStop(1, '#f59e0b');
+        }
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, w, h);
+
+        // Sun glow
+        const sunGrad = ctx.createRadialGradient(w * 0.68, h * 0.42, 6, w * 0.68, h * 0.42, w * 0.45);
+        if (!isGraded) {
+          sunGrad.addColorStop(0, 'rgba(225, 225, 220, 0.55)');
+          sunGrad.addColorStop(1, 'rgba(225, 225, 220, 0)');
+        } else {
+          sunGrad.addColorStop(0, 'rgba(255, 214, 102, 0.92)');
+          sunGrad.addColorStop(0.45, 'rgba(249, 115, 22, 0.35)');
+          sunGrad.addColorStop(1, 'rgba(249, 115, 22, 0)');
+        }
+        ctx.fillStyle = sunGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        // City / Mountain Silhouette
+        ctx.fillStyle = isGraded ? '#091526' : '#586069';
+        ctx.beginPath();
+        ctx.moveTo(0, h * 0.68);
+        ctx.lineTo(w * 0.18, h * 0.54);
+        ctx.lineTo(w * 0.36, h * 0.63);
+        ctx.lineTo(w * 0.56, h * 0.49);
+        ctx.lineTo(w * 0.78, h * 0.61);
+        ctx.lineTo(w, h * 0.52);
+        ctx.lineTo(w, h);
+        ctx.lineTo(0, h);
+        ctx.closePath();
+        ctx.fill();
+
+        // Foreground & Portrait Subject Silhouette with Protected Skin Tone
+        ctx.fillStyle = isGraded ? '#060c17' : '#4a5058';
+        ctx.fillRect(0, h * 0.68, w, h * 0.32);
+
+        // Subject shoulders
+        ctx.fillStyle = isGraded ? '#111827' : '#525860';
+        ctx.beginPath();
+        ctx.ellipse(w * 0.38, h * 0.88, w * 0.24, h * 0.22, 0, Math.PI, 0);
+        ctx.fill();
+
+        // Subject face (Skin Tone Protected: warm natural in both, richer in graded)
+        ctx.fillStyle = isGraded ? '#e0a378' : '#bfa08e';
+        ctx.beginPath();
+        ctx.ellipse(w * 0.38, h * 0.56, w * 0.095, h * 0.125, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Rim light on face
+        if (isGraded) {
+          ctx.strokeStyle = 'rgba(253, 186, 116, 0.85)';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.arc(w * 0.38, h * 0.56, w * 0.095, -0.45 * Math.PI, 0.42 * Math.PI);
+          ctx.stroke();
+        }
+
+        // Subtle cinematic vignette on After
+        if (isGraded) {
+          const vig = ctx.createRadialGradient(w * 0.5, h * 0.5, w * 0.25, w * 0.5, h * 0.5, w * 0.75);
+          vig.addColorStop(0, 'rgba(0,0,0,0)');
+          vig.addColorStop(1, 'rgba(0,0,0,0.48)');
+          ctx.fillStyle = vig;
+          ctx.fillRect(0, 0, w, h);
+        }
+
+        ctx.restore();
+      }
+
+      function render() {
+        const rect = container.getBoundingClientRect();
+        canvas.width = Math.max(300, Math.floor(rect.width * window.devicePixelRatio));
+        canvas.height = Math.max(375, Math.floor(rect.height * window.devicePixelRatio));
+        const splitX = canvas.width * splitPct;
+
+        // Draw After (Full)
+        drawScene(true);
+
+        // Clip & Draw Before (Left side)
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, 0, splitX, canvas.height);
+        ctx.clip();
+        drawScene(false);
+        ctx.restore();
+
+        handle.style.left = `${splitPct * 100}%`;
+      }
+
+      function updatePosition(clientX) {
+        const rect = container.getBoundingClientRect();
+        splitPct = Math.min(0.96, Math.max(0.04, (clientX - rect.left) / rect.width));
+        render();
+      }
+
+      container.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        container.setPointerCapture(e.pointerId);
+        updatePosition(e.clientX);
+      });
+      container.addEventListener('pointermove', (e) => {
+        if (dragging) updatePosition(e.clientX);
+      });
+      container.addEventListener('pointerup', () => { dragging = false; });
+      window.addEventListener('resize', render);
+      render();
+    }
+
+    detectDevice();
+    loadLatestRelease();
+    initCompareSlider();
+  </script>
+</body>
+</html>
